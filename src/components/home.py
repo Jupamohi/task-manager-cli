@@ -29,4 +29,4 @@ def agregar_tareas():
 # Funcion para listar las tareas
 def listar_tareas():
     for id in tareas:
-        print("Ttitulo: ",id["titulo"], "-","Descripcion", id["descripcion"], "-","Estado: ", "Completada" if id["estado"] == 1 else "Pendiente")
+        print( "ID:", id, "-","Titulo: ",tareas[id]["titulo"], "-","Descripcion", tareas[id]["descripcion"], "-","Estado: ", "Completada" if tareas[id]["estado"] == 1 else "Pendiente")
