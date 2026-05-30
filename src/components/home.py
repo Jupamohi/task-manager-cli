@@ -2,23 +2,25 @@ import json
 import sys
 
 # variables globales
-global index
+# global index
 ruta = "src/database/task.json"
 
 # Cargar las tareas existentes desde el archivo JSON
 try:
     with open(ruta, 'r') as datos:
         tareas = json.load(datos)
-        index = len(tareas)
+
 
 except FileNotFoundError:
-    print("File not found. Please check the file path and try again.")
-    sys.exit(1)
+    tareas = {}
 
 # Función para agregar tareas
 def agregar_tareas():
-    global index
-    index += 1
+    # global index
+    try:
+        index = str(max(int(i) for i in tareas) + 1)
+    except ValueError:
+        index = "0"
     tareas[index] = {
         "titulo": input("Ingrese el título de la tarea: "),
         "descripcion": input("Ingrese la descripción de la tarea, estos es opcional, asi que puede dejarlo vacio: "),
